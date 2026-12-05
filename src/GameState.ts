@@ -21,6 +21,7 @@ export class GameState {
   }
 
   step(): void {
+    // После WASD+normalize: только (0,0), оси ±1 и диагонали ±√2/2 ≈ ±0.707.
     const dir = normalize2d(this.move.x, this.move.y);
     const prevX = this.player.x;
     const prevY = this.player.y;
