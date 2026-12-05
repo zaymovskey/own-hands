@@ -4,15 +4,14 @@
 
 ## Кто за что
 
-| Слой            | Файл                 | Роль                           |
-| --------------- | -------------------- | ------------------------------ |
-| Phaser-вход     | `main.ts`            | Создаёт игру и передаёт сцену  |
-| Пульт + монитор | `EmptyScene.ts`      | WASD, вызов сессии, sync вьюх  |
-| Шов кадра       | `GameSession.ts`     | `setMove` + накопление тиков   |
-| Часы            | `FixedStepRunner.ts` | Копилка времени, шаг `1/60` с  |
-| Правила мира    | `GameState.ts`       | Движение, коллизии; без Phaser |
-| Данные          | `Box.ts`             | Позиция / размер               |
-| Картинка        | `BoxView.ts`         | Phaser-спрайт ↔ `Box`          |
+| Слой | Файл | Роль |
+|------|------|------|
+| Phaser-вход | `main.ts` | Создаёт игру и передаёт сцену |
+| Пульт + монитор | `EmptyScene.ts` | WASD, `setMove` + тики, sync вьюх |
+| Часы | `FixedStepRunner.ts` | Копилка времени, шаг `1/60` с |
+| Правила мира | `GameState.ts` | Движение, коллизии; без Phaser |
+| Данные | `Box.ts` | Позиция / размер |
+| Картинка | `BoxView.ts` | Phaser-спрайт ↔ `Box` |
 
 ## Цепочка
 
@@ -21,16 +20,15 @@ main
   └─ Phaser.Game(scene: EmptyScene)
          │
          ├─ create()  один раз
-         │    · GameSession → внутри GameState
+         │    · GameState + FixedStepRunner
          │    · BoxView для player / wall
          │    · первый syncViews
          │
          └─ update(delta)  каждый кадр Phaser
-              · getMove()          ← кнопки сейчас
-              · session.update(delta, move)
-              │    · state.setMove(move)     каждый кадр
-              │    · clock.tick → step()     0 / 1 / N раз (не чаще 1 / 60 сек)
-              · syncViews()        каждый кадр
+              · getMove()                  ← кнопки сейчас
+              · state.setMove(move)        каждый кадр
+              · clock.tick → step()        0 / 1 / N раз
+              · syncViews()                каждый кадр
 ```
 
 ## Fixed step

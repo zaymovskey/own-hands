@@ -1,10 +1,10 @@
 import Phaser from "phaser";
 import { BoxView } from "./BoxView";
-import { GameSession } from "./GameSession";
-import { Move } from "./GameState";
+import { FixedStepRunner } from "./FixedStepRunner";
+import { GameState, Move } from "./GameState";
 
 /**
- * Пульт и монитор: WASD, сессия, sync вью.
+ * Пульт и монитор: WASD, тики, sync вью.
  */
 export class EmptyScene extends Phaser.Scene {
   private wasd!: {
@@ -13,7 +13,8 @@ export class EmptyScene extends Phaser.Scene {
     S: Phaser.Input.Keyboard.Key;
     D: Phaser.Input.Keyboard.Key;
   };
-  private session!: GameSession;
+  private state!: GameState;
+  private clock!: FixedStepRunner;
   private playerView!: BoxView;
   private wallView!: BoxView;
 
@@ -25,11 +26,12 @@ export class EmptyScene extends Phaser.Scene {
     this.cameras.main.setBackgroundColor("#151719");
     this.cameras.main.centerOn(0, 0);
 
-    this.session = new GameSession();
+    this.state = new GameState();
+    this.clock = new FixedStepRunner();
     this.wasd = this.input.keyboard!.addKeys("W,A,S,D") as typeof this.wasd;
 
-    this.playerView = new BoxView(this, this.session.state.player, 0xc4c8cc);
-    this.wallView = new BoxView(this, this.session.state.wall, 0x8b3a3a);
+    this.playerView = new BoxView(this, this.state.player, 0xc4c8cc);
+    this.wallView = new BoxView(this, this.state.wall, 0x8b3a3a);
     this.syncViews();
   }
 
@@ -44,12 +46,13 @@ export class EmptyScene extends Phaser.Scene {
   }
 
   update(_time: number, delta: number): void {
-    this.session.update(delta, this.getMove());
+    this.state.setMove(this.getMove());
+    this.clock.tick(delta, () => this.state.step());
     this.syncViews();
   }
 
   private syncViews(): void {
-    this.playerView.sync(this.session.state.player);
-    this.wallView.sync(this.session.state.wall);
+    this.playerView.sync(this.state.player);
+    this.wallView.sync(this.state.wall);
   }
 }
