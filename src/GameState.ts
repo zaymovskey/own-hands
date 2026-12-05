@@ -1,0 +1,40 @@
+import { Box } from './Box';
+import { obbIntersects } from './collision';
+import { normalize2d } from './normalize2d';
+
+export interface Move {
+  x: number;
+  y: number;
+}
+
+/** Правила мира без Phaser и без копилки времени. */
+export class GameState {
+  readonly player = new Box(0, 0, 40, 40);
+  readonly wall = new Box(200, 0, 50, 50);
+
+  private move: Move = { x: 0, y: 0 };
+  private readonly stepSeconds = 1 / 60;
+  private readonly speed = 200;
+
+  setMove(move: Move): void {
+    this.move = move;
+  }
+
+  step(): void {
+    const dir = normalize2d(this.move.x, this.move.y);
+    const prevX = this.player.x;
+    const prevY = this.player.y;
+    const moveX = dir.x * this.speed * this.stepSeconds;
+    const moveY = dir.y * this.speed * this.stepSeconds;
+
+    this.player.x = prevX + moveX;
+    if (obbIntersects(this.player.toObb(), this.wall.toObb())) {
+      this.player.x = prevX;
+    }
+
+    this.player.y = prevY + moveY;
+    if (obbIntersects(this.player.toObb(), this.wall.toObb())) {
+      this.player.y = prevY;
+    }
+  }
+}
