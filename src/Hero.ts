@@ -20,6 +20,10 @@ export class Hero {
   facing: Facing = "south";
 
   isMoving: boolean = false;
+  isSprinting: boolean = false;
+
+  readonly walkSpeed: number = 200;
+  readonly runSpeed: number = 320;
 
   constructor(x: number, y: number, halfWidth: number, halfHeight: number) {
     this.x = x;

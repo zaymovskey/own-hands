@@ -25,6 +25,9 @@ export class EmptyScene extends Phaser.Scene {
     S: Phaser.Input.Keyboard.Key;
     D: Phaser.Input.Keyboard.Key;
   };
+
+  private shift!: Phaser.Input.Keyboard.Key;
+
   private state!: GameState;
   private clock!: FixedStepRunner;
   private playerView!: HeroView;
@@ -36,12 +39,6 @@ export class EmptyScene extends Phaser.Scene {
 
   // Phaser сначала грузит ассеты, потом зовёт create
   preload(): void {
-    this.load.image(
-      "hero-idle-south",
-      new URL("./assets/hero-soft-peasant-fair/south.png", import.meta.url)
-        .href,
-    );
-
     for (const f of facings) {
       this.load.image(
         `hero-idle-${f}`,
@@ -55,6 +52,14 @@ export class EmptyScene extends Phaser.Scene {
           `hero-walk-${f}-${i}`,
           new URL(
             `./assets/hero-soft-peasant-fair/walk/${f}/frame_${frame}.png`,
+            import.meta.url,
+          ).href,
+        );
+
+        this.load.image(
+          `hero-run-${f}-${i}`,
+          new URL(
+            `./assets/hero-soft-peasant-fair/run/${f}/frame_${frame}.png`,
             import.meta.url,
           ).href,
         );
@@ -72,6 +77,15 @@ export class EmptyScene extends Phaser.Scene {
         frameRate: 10,
         repeat: -1,
       });
+
+      this.anims.create({
+        key: `hero-run-${f}`,
+        frames: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({
+          key: `hero-run-${f}-${i}`,
+        })),
+        frameRate: 13,
+        repeat: -1,
+      });
     }
 
     this.cameras.main.setBackgroundColor("#151719");
@@ -80,6 +94,7 @@ export class EmptyScene extends Phaser.Scene {
     this.state = new GameState();
     this.clock = new FixedStepRunner();
     this.wasd = this.input.keyboard!.addKeys("W,A,S,D") as typeof this.wasd;
+    this.shift = this.input.keyboard!.addKey("Shift");
 
     this.playerView = new HeroView(this, this.state.player);
     this.wallView = new BoxView(this, this.state.wall, 0x8b3a3a);
@@ -93,7 +108,7 @@ export class EmptyScene extends Phaser.Scene {
     if (this.wasd.A.isDown) dx -= 1;
     if (this.wasd.S.isDown) dy += 1;
     if (this.wasd.W.isDown) dy -= 1;
-    return { x: dx, y: dy };
+    return { x: dx, y: dy, sprint: this.shift.isDown };
   }
 
   update(_time: number, delta: number): void {

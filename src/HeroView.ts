@@ -22,8 +22,13 @@ export class HeroView {
     this.sprite.setPosition(hero.x, hero.y);
     this.hitbox.setPosition(hero.x, hero.y);
     const walkKey = `hero-walk-${hero.facing}`;
+    const runKey = `hero-run-${hero.facing}`;
 
-    if (hero.isMoving) {
+    if (hero.isSprinting) {
+      if (this.sprite.anims.currentAnim?.key !== runKey) {
+        this.sprite.play(runKey);
+      }
+    } else if (hero.isMoving) {
       if (this.sprite.anims.currentAnim?.key !== walkKey) {
         this.sprite.play(walkKey);
       }
