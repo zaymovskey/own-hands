@@ -22,6 +22,8 @@ export class Hero {
   isMoving: boolean = false;
   isSprinting: boolean = false;
 
+  inCombat: boolean = false;
+
   readonly walkSpeed: number = 200;
   readonly runSpeed: number = 320;
 

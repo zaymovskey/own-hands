@@ -21,12 +21,17 @@ export class HeroView {
   sync(hero: Hero): void {
     this.sprite.setPosition(hero.x, hero.y);
     this.hitbox.setPosition(hero.x, hero.y);
-    const walkKey = `hero-walk-${hero.facing}`;
-    const runKey = `hero-run-${hero.facing}`;
-    const key = hero.isSprinting ? runKey : walkKey;
 
-    if (hero.isMoving || hero.isSprinting) {
-      // isSprinting у тебя уже только при движении — можно просто isMoving + выбор key
+    if (hero.inCombat) {
+      this.sprite.stop();
+      this.sprite.setTexture(`hero-combat-idle-center-${hero.facing}`);
+      return;
+    }
+
+    const key = hero.isSprinting
+      ? `hero-run-${hero.facing}`
+      : `hero-walk-${hero.facing}`;
+    if (hero.isMoving) {
       if (
         !this.sprite.anims.isPlaying ||
         this.sprite.anims.currentAnim?.key !== key

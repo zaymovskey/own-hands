@@ -20,6 +20,9 @@ export class GameState {
   setMove(move: Move): void {
     this.move = move;
   }
+  setinCombat(): void {
+    this.player.inCombat = !this.player.inCombat;
+  }
 
   step(): void {
     // После WASD+normalize: только (0,0), оси ±1 и диагонали ±√2/2 ≈ ±0.707.

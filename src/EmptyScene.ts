@@ -25,8 +25,8 @@ export class EmptyScene extends Phaser.Scene {
     S: Phaser.Input.Keyboard.Key;
     D: Phaser.Input.Keyboard.Key;
   };
-
   private shift!: Phaser.Input.Keyboard.Key;
+  private combatKey!: Phaser.Input.Keyboard.Key;
 
   private state!: GameState;
   private clock!: FixedStepRunner;
@@ -43,6 +43,12 @@ export class EmptyScene extends Phaser.Scene {
       this.load.image(
         `hero-idle-${f}`,
         new URL(`./assets/hero-soft-peasant-fair/${f}.png`, import.meta.url)
+          .href,
+      );
+
+      this.load.image(
+        `hero-combat-idle-center-${f}`,
+        new URL(`./assets/hero-longsword-center/${f}.png`, import.meta.url)
           .href,
       );
 
@@ -93,8 +99,10 @@ export class EmptyScene extends Phaser.Scene {
 
     this.state = new GameState();
     this.clock = new FixedStepRunner();
+
     this.wasd = this.input.keyboard!.addKeys("W,A,S,D") as typeof this.wasd;
     this.shift = this.input.keyboard!.addKey("Shift");
+    this.combatKey = this.input.keyboard!.addKey("F");
 
     this.playerView = new HeroView(this, this.state.player);
     this.wallView = new BoxView(this, this.state.wall, 0x8b3a3a);
@@ -113,7 +121,12 @@ export class EmptyScene extends Phaser.Scene {
 
   update(_time: number, delta: number): void {
     this.state.setMove(this.getMove());
+    if (Phaser.Input.Keyboard.JustDown(this.combatKey)) {
+      this.state.setinCombat();
+    }
+
     this.clock.tick(delta, () => this.state.step());
+
     this.syncViews();
   }
 
