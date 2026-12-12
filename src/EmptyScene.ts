@@ -2,6 +2,7 @@ import Phaser from "phaser";
 import { BoxView } from "./BoxView";
 import { FixedStepRunner } from "./FixedStepRunner";
 import { GameState, Move } from "./GameState";
+import { HeroView } from "./HeroView";
 
 /**
  * Пульт и монитор: WASD, тики, sync вью.
@@ -15,11 +16,20 @@ export class EmptyScene extends Phaser.Scene {
   };
   private state!: GameState;
   private clock!: FixedStepRunner;
-  private playerView!: BoxView;
+  private playerView!: HeroView;
   private wallView!: BoxView;
 
   constructor() {
     super({ key: "EmptyScene" });
+  }
+
+  // Phaser сначала грузит ассеты, потом зовёт create
+  preload(): void {
+    this.load.image(
+      "hero-idle-south",
+      new URL("./assets/hero-soft-peasant-fair/south.png", import.meta.url)
+        .href,
+    );
   }
 
   create(): void {
@@ -30,7 +40,7 @@ export class EmptyScene extends Phaser.Scene {
     this.clock = new FixedStepRunner();
     this.wasd = this.input.keyboard!.addKeys("W,A,S,D") as typeof this.wasd;
 
-    this.playerView = new BoxView(this, this.state.player, 0xc4c8cc);
+    this.playerView = new HeroView(this, this.state.player, 0xc4c8cc);
     this.wallView = new BoxView(this, this.state.wall, 0x8b3a3a);
     this.syncViews();
   }

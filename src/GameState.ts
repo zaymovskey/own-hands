@@ -1,6 +1,7 @@
-import { Box } from './Box';
-import { obbIntersects } from './collision';
-import { normalize2d } from './normalize2d';
+import { Box } from "./Box";
+import { obbIntersects } from "./collision";
+import { Hero } from "./Hero";
+import { normalize2d } from "./normalize2d";
 
 export interface Move {
   x: number;
@@ -9,7 +10,7 @@ export interface Move {
 
 /** Правила мира без Phaser и без копилки времени. */
 export class GameState {
-  readonly player = new Box(0, 0, 40, 40);
+  readonly player = new Hero(0, 0, 40, 40);
   readonly wall = new Box(200, 0, 50, 50);
 
   private move: Move = { x: 0, y: 0 };
