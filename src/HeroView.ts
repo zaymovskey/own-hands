@@ -20,7 +20,16 @@ export class HeroView {
 
   sync(hero: Hero): void {
     this.sprite.setPosition(hero.x, hero.y);
-    this.sprite.setTexture(`hero-idle-${hero.facing}`);
     this.hitbox.setPosition(hero.x, hero.y);
+    const walkKey = `hero-walk-${hero.facing}`;
+
+    if (hero.isMoving) {
+      if (this.sprite.anims.currentAnim?.key !== walkKey) {
+        this.sprite.play(walkKey);
+      }
+    } else {
+      this.sprite.stop();
+      this.sprite.setTexture(`hero-idle-${hero.facing}`);
+    }
   }
 }

@@ -4,6 +4,17 @@ import { FixedStepRunner } from "./FixedStepRunner";
 import { GameState, Move } from "./GameState";
 import { HeroView } from "./HeroView";
 
+const facings = [
+  "south",
+  "south-east",
+  "east",
+  "north-east",
+  "north",
+  "north-west",
+  "west",
+  "south-west",
+] as const;
+
 /**
  * Пульт и монитор: WASD, тики, sync вью.
  */
@@ -31,27 +42,38 @@ export class EmptyScene extends Phaser.Scene {
         .href,
     );
 
-    const facings = [
-      "south",
-      "south-east",
-      "east",
-      "north-east",
-      "north",
-      "north-west",
-      "west",
-      "south-west",
-    ] as const;
-
     for (const f of facings) {
       this.load.image(
         `hero-idle-${f}`,
         new URL(`./assets/hero-soft-peasant-fair/${f}.png`, import.meta.url)
           .href,
       );
+
+      for (let i = 0; i < 8; i++) {
+        const frame = String(i).padStart(3, "0");
+        this.load.image(
+          `hero-walk-${f}-${i}`,
+          new URL(
+            `./assets/hero-soft-peasant-fair/walk/${f}/frame_${frame}.png`,
+            import.meta.url,
+          ).href,
+        );
+      }
     }
   }
 
   create(): void {
+    for (const f of facings) {
+      this.anims.create({
+        key: `hero-walk-${f}`,
+        frames: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({
+          key: `hero-walk-${f}-${i}`,
+        })),
+        frameRate: 10,
+        repeat: -1,
+      });
+    }
+
     this.cameras.main.setBackgroundColor("#151719");
     this.cameras.main.centerOn(0, 0);
 

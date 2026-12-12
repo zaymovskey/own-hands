@@ -25,7 +25,9 @@ export class GameState {
     // После WASD+normalize: только (0,0), оси ±1 и диагонали ±√2/2 ≈ ±0.707.
     const dir = normalize2d(this.move.x, this.move.y);
 
-    if (this.move.x !== 0 || this.move.y !== 0) {
+    this.player.isMoving = this.move.x !== 0 || this.move.y !== 0;
+
+    if (this.player.isMoving) {
       this.player.facing = facingFromMove(this.move.x, this.move.y);
     }
 

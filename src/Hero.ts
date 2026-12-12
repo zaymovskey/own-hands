@@ -19,6 +19,8 @@ export class Hero {
 
   facing: Facing = "south";
 
+  isMoving: boolean = false;
+
   constructor(x: number, y: number, halfWidth: number, halfHeight: number) {
     this.x = x;
     this.y = y;
