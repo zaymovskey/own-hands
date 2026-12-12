@@ -23,14 +23,15 @@ export class HeroView {
     this.hitbox.setPosition(hero.x, hero.y);
     const walkKey = `hero-walk-${hero.facing}`;
     const runKey = `hero-run-${hero.facing}`;
+    const key = hero.isSprinting ? runKey : walkKey;
 
-    if (hero.isSprinting) {
-      if (this.sprite.anims.currentAnim?.key !== runKey) {
-        this.sprite.play(runKey);
-      }
-    } else if (hero.isMoving) {
-      if (this.sprite.anims.currentAnim?.key !== walkKey) {
-        this.sprite.play(walkKey);
+    if (hero.isMoving || hero.isSprinting) {
+      // isSprinting у тебя уже только при движении — можно просто isMoving + выбор key
+      if (
+        !this.sprite.anims.isPlaying ||
+        this.sprite.anims.currentAnim?.key !== key
+      ) {
+        this.sprite.play(key);
       }
     } else {
       this.sprite.stop();
