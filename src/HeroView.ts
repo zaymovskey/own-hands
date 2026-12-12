@@ -14,12 +14,13 @@ export class HeroView {
       hero.halfWidth * 2,
       hero.halfHeight * 2,
     );
-    this.hitbox.setStrokeStyle(2, 0x00ff88); // только контур
+    this.hitbox.setStrokeStyle(2, 0x00ff88);
     this.hitbox.setFillStyle();
   }
 
   sync(hero: Hero): void {
     this.sprite.setPosition(hero.x, hero.y);
+    this.sprite.setTexture(`hero-idle-${hero.facing}`);
     this.hitbox.setPosition(hero.x, hero.y);
   }
 }

@@ -1,6 +1,6 @@
 import { Box } from "./Box";
 import { obbIntersects } from "./collision";
-import { Hero } from "./Hero";
+import { facingFromMove, Hero } from "./Hero";
 import { normalize2d } from "./normalize2d";
 
 export interface Move {
@@ -24,6 +24,11 @@ export class GameState {
   step(): void {
     // После WASD+normalize: только (0,0), оси ±1 и диагонали ±√2/2 ≈ ±0.707.
     const dir = normalize2d(this.move.x, this.move.y);
+
+    if (this.move.x !== 0 || this.move.y !== 0) {
+      this.player.facing = facingFromMove(this.move.x, this.move.y);
+    }
+
     const prevX = this.player.x;
     const prevY = this.player.y;
     const moveX = dir.x * this.speed * this.stepSeconds;

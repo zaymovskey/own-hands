@@ -30,6 +30,25 @@ export class EmptyScene extends Phaser.Scene {
       new URL("./assets/hero-soft-peasant-fair/south.png", import.meta.url)
         .href,
     );
+
+    const facings = [
+      "south",
+      "south-east",
+      "east",
+      "north-east",
+      "north",
+      "north-west",
+      "west",
+      "south-west",
+    ] as const;
+
+    for (const f of facings) {
+      this.load.image(
+        `hero-idle-${f}`,
+        new URL(`./assets/hero-soft-peasant-fair/${f}.png`, import.meta.url)
+          .href,
+      );
+    }
   }
 
   create(): void {
@@ -40,7 +59,7 @@ export class EmptyScene extends Phaser.Scene {
     this.clock = new FixedStepRunner();
     this.wasd = this.input.keyboard!.addKeys("W,A,S,D") as typeof this.wasd;
 
-    this.playerView = new HeroView(this, this.state.player, 0xc4c8cc);
+    this.playerView = new HeroView(this, this.state.player);
     this.wallView = new BoxView(this, this.state.wall, 0x8b3a3a);
     this.syncViews();
   }

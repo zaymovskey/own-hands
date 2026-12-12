@@ -1,5 +1,5 @@
-import type Phaser from 'phaser';
-import type { Box } from './Box';
+import type Phaser from "phaser";
+import type { Box } from "./Box";
 
 /** Картинка ящика: создаётся сценой, читает только данные Box. */
 export class BoxView {
