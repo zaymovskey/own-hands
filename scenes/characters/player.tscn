@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ppnl13x0tpth"]
+
+[ext_resource type="SpriteFrames" uid="uid://b0ekv7atdg5kt" path="res://assets/characters/hero/hero.tres" id="1_rp718"]
+[ext_resource type="Script" uid="uid://c4b62kpqa436l" path="res://scenes/characters/player.gd" id="1_yewv4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wocps"]
+radius = 9.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1487562687]
+motion_mode = 1
+script = ExtResource("1_yewv4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=368082946]
+sprite_frames = ExtResource("1_rp718")
+animation = &"idle_South2"
+offset = Vector2(0, -30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=256001767]
+shape = SubResource("CircleShape2D_wocps")
