@@ -1,7 +1,8 @@
 extends CharacterBody2D
 
 # export для изменения скорости в инспекторе в Godot
-@export var speed: float = 80.0
+@export var walk_speed: float = 80.0
+@export var run_speed: float = 160.0
 
 # @onready для получения ссылки на узел в коде
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -17,29 +18,28 @@ enum Direction {
 	NORTHEAST
 }
 
-const DIRECTION_NAMES: Dictionary[Direction, String] = {
-	Direction.EAST: "Northeast",
-	Direction.SOUTHEAST: "East",
-	Direction.SOUTH: "Southeast",
-	Direction.SOUTHWEST: "South2",
-	Direction.WEST: "Southwest",
-	Direction.NORTHWEST: "West",
-	Direction.NORTH: "Northwest",
-	Direction.NORTHEAST: "North"
+const DIRECTION_NAMES = {
+	Direction.EAST: "East",
+	Direction.SOUTHEAST: "Southeast",
+	Direction.SOUTH: "South",
+	Direction.SOUTHWEST: "Southwest",
+	Direction.WEST: "West",
+	Direction.NORTHWEST: "Northwest",
+	Direction.NORTH: "North",
+	Direction.NORTHEAST: "Northeast"
 }
 
 var facing: Direction = Direction.SOUTH
 
 # Когда вызывается: Когда узел готов после добавления в дерево сцены
 func _ready() -> void:
-	print(sprite)
-	print(get_children())
+	pass
 
 # Когда вызывается: Каждый кадр
 # func _process(delta: float) -> void:
 #     print("Player is processing", delta)
 
-# Когда вызывается:	С фиксированной частотой, по умолчанию 60 раз в секунду
+# Когда вызывается: С фиксированной частотой, по умолчанию 60 раз в секунду
 func _physics_process(_delta: float) -> void:
 	# Получаем вектор направления движения из клавиатуры (0, -1) - вверх, (0, 1) - вниз, (1, 0) - вправо, (-1, 0) - влево
 	# W + D (0.707, -0.707)
@@ -52,18 +52,24 @@ func _physics_process(_delta: float) -> void:
 		(input.x + input.y) * 0.5
 	)
 
+	# Проверяем Shift один раз за физический кадр
+	var is_running: bool = Input.is_action_pressed("sprint")
+	var current_speed: float = run_speed if is_running else walk_speed
+
 	# velocity уже является встроенным свойством CharacterBody2D, move_and_slide использует его для движения
-	velocity = direction * speed
+	velocity = direction * current_speed
 
 	# Умножать speed на delta не нужно, так как move_and_slide сам умножает скорость на delta
 	move_and_slide()
 
+	# Определяем анимацию и обновляем направление только при движении
+	var animation_prefix: String = "idle_"
+
 	if direction != Vector2.ZERO:
-		print(direction)
 		facing = get_direction_from_vector(direction)
-		sprite.play("walk_" + DIRECTION_NAMES[facing])
-	else:
-		sprite.play("idle_" + DIRECTION_NAMES[facing])
+		animation_prefix = "run_" if is_running else "walk_"
+
+	sprite.play(animation_prefix + DIRECTION_NAMES[facing])
 
 
 func get_direction_from_vector(direction: Vector2) -> Direction:
