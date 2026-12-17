@@ -1,10 +1,16 @@
 [gd_scene format=3 uid="uid://7hqh158yvuc4"]
 
 [ext_resource type="PackedScene" uid="uid://ppnl13x0tpth" path="res://scenes/characters/player.tscn" id="1_dphjl"]
+[ext_resource type="PackedScene" uid="uid://c4617hsr4emmd" path="res://scenes/characters/enemy.tscn" id="2_sl2e5"]
 
 [node name="World" type="Node2D" unique_id=759098032]
+y_sort_enabled = true
 
-[node name="Player" parent="." unique_id=1487562687 instance=ExtResource("1_dphjl")]
+[node name="Player" parent="." unique_id=1487562687 node_paths=PackedStringArray("target") instance=ExtResource("1_dphjl")]
+target = NodePath("../Enemy")
+
+[node name="Enemy" parent="." unique_id=427155388 instance=ExtResource("2_sl2e5")]
+position = Vector2(119, -2)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=922420524]
 zoom = Vector2(3, 3)

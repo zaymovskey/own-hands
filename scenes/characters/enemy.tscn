@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c4617hsr4emmd"]
+
+[ext_resource type="SpriteFrames" uid="uid://d0igkef1wteqt" path="res://assets/characters/hero/hero.tres" id="2_f2e6v"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wocps"]
+radius = 9.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1487562687]
+motion_mode = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=368082946]
+sprite_frames = ExtResource("2_f2e6v")
+animation = &"sword_idle_South"
+offset = Vector2(0, -30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=256001767]
+shape = SubResource("CircleShape2D_wocps")
