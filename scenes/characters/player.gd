@@ -31,9 +31,16 @@ const DIRECTION_NAMES = {
 
 var facing: Direction = Direction.SOUTH
 
+var is_combat_mode: bool = false
+
+var is_running: bool = false
+var is_walking: bool = false
+
 # Когда вызывается: Когда узел готов после добавления в дерево сцены
 func _ready() -> void:
-	pass
+	print(sprite.sprite_frames.resource_path)
+	print(sprite.sprite_frames.get_animation_names())
+
 
 # Когда вызывается: Каждый кадр
 # func _process(delta: float) -> void:
@@ -41,6 +48,8 @@ func _ready() -> void:
 
 # Когда вызывается: С фиксированной частотой, по умолчанию 60 раз в секунду
 func _physics_process(_delta: float) -> void:
+	if Input.is_action_just_pressed("toggle_combat"):
+		is_combat_mode = not is_combat_mode
 	# Получаем вектор направления движения из клавиатуры (0, -1) - вверх, (0, 1) - вниз, (1, 0) - вправо, (-1, 0) - влево
 	# W + D (0.707, -0.707)
 	var input: Vector2 = Input.get_vector(
@@ -53,7 +62,9 @@ func _physics_process(_delta: float) -> void:
 	)
 
 	# Проверяем Shift один раз за физический кадр
-	var is_running: bool = Input.is_action_pressed("sprint")
+	is_running = Input.is_action_pressed("sprint") && direction != Vector2.ZERO
+	is_walking = direction != Vector2.ZERO && !is_running
+
 	var current_speed: float = run_speed if is_running else walk_speed
 
 	# velocity уже является встроенным свойством CharacterBody2D, move_and_slide использует его для движения
@@ -63,17 +74,56 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 	# Определяем анимацию и обновляем направление только при движении
-	var animation_prefix: String = "idle_"
+
+	var animation_prefix: String = get_animation_prefix()
 
 	if direction != Vector2.ZERO:
 		facing = get_direction_from_vector(direction)
-		animation_prefix = "run_" if is_running else "walk_"
 
 	sprite.play(animation_prefix + DIRECTION_NAMES[facing])
+	
+
+func get_animation_prefix() -> String:
+	if is_combat_mode:
+		if is_walking or is_running:
+			return "sword_walk_forward_"
+
+		return "sword_idle_"
+
+	if is_walking:
+		return "walk_"
+
+	if is_running:
+		return "run_"
+
+	return "idle_"
 
 
 func get_direction_from_vector(direction: Vector2) -> Direction:
-	var angle: float = direction.angle()
-	var index: int = posmod(roundi(angle / (PI / 4.0)), 8)
+	# Диагональные направления
+	if direction.x > 0 and direction.y > 0:
+		return Direction.SOUTHEAST
+ 
+	if direction.x > 0 and direction.y < 0:
+		return Direction.NORTHEAST
 
-	return index as Direction
+	if direction.x < 0 and direction.y > 0:
+		return Direction.SOUTHWEST
+
+	if direction.x < 0 and direction.y < 0:
+		return Direction.NORTHWEST
+
+	# Прямые направления
+	if direction.x > 0:
+		return Direction.EAST
+
+	if direction.x < 0:
+		return Direction.WEST
+
+	if direction.y > 0:
+		return Direction.SOUTH
+
+	if direction.y < 0:
+		return Direction.NORTH
+
+	return facing

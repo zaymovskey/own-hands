@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://crv8u8ssl6uof"
-path="res://.godot/imported/hero.png-1f056f06bd7ecd6988202ec2bdfd62d0.ctex"
+uid="uid://cdajnvmmcwudv"
+path="res://.godot/imported/hero_2.png-2260b82564b9be336cef58c2a2d888e8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/hero/hero.png"
-dest_files=["res://.godot/imported/hero.png-1f056f06bd7ecd6988202ec2bdfd62d0.ctex"]
+source_file="res://assets/characters/hero/hero_2.png"
+dest_files=["res://.godot/imported/hero_2.png-2260b82564b9be336cef58c2a2d888e8.ctex"]
 
 [params]
 
