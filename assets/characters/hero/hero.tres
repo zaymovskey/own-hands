@@ -1,9 +1,9 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://d0igkef1wteqt"]
 
-[ext_resource type="Texture2D" uid="uid://d0pxn7cqq6syf" path="res://assets/characters/hero/hero_1.png" id="1_sheet"]
-[ext_resource type="Texture2D" uid="uid://cdajnvmmcwudv" path="res://assets/characters/hero/hero_2.png" id="2_sheet"]
-[ext_resource type="Texture2D" uid="uid://dnrp8d52yid4y" path="res://assets/characters/hero/hero_3.png" id="3_sheet"]
-[ext_resource type="Texture2D" uid="uid://b020ytuxys6rb" path="res://assets/characters/hero/hero_4.png" id="4_sheet"]
+[ext_resource type="Texture2D" uid="uid://bbqpxdvc4cnt5" path="res://assets/characters/hero/hero_1.png" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://detthffhpftyw" path="res://assets/characters/hero/hero_2.png" id="2_sheet"]
+[ext_resource type="Texture2D" uid="uid://cluoynvyh65u8" path="res://assets/characters/hero/hero_3.png" id="3_sheet"]
+[ext_resource type="Texture2D" uid="uid://dvpseflnerljc" path="res://assets/characters/hero/hero_4.png" id="4_sheet"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_78"]
 atlas = ExtResource("1_sheet")

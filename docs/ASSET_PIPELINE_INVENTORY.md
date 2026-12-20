@@ -349,6 +349,16 @@ SoT blends (из combat README): idle loops, locomotion IK v2, spot gates, walk-
 **Факт:** `world.tscn` / `player.tscn` / `enemy.tscn` используют **`hero.tres`**, не `sword_combat.tres` и не `build/optimized/*`.  
 Optimized packs сегодня потребляют **test/feasibility** loaders.
 
+### Variant B bake (SpriteFrames из lab)
+
+| Поле | Значение |
+|------|----------|
+| SoT | `own-hands-assets/tools/spriteframes_bake/` |
+| Junction | `own-hands-gd/tools/spriteframes_bake` → assets tool |
+| Pipelines | `build_hero_locomotion.ps1`, `build_sword_combat_b.ps1` |
+| Выходы | `assets/characters/hero/locomotion/`, `assets/characters/hero/sword_combat/` |
+| Вход | `build/optimized/hero_locomotion`, `build/optimized/sword_combat` |
+
 ---
 
 ## 14. Загрузка и воспроизведение в игре
@@ -445,15 +455,17 @@ Optimized packs сегодня потребляют **test/feasibility** loaders
 | Инструмент | Путь |
 |------------|------|
 | Atlas Optimizer | `own-hands-assets/tools/atlas_optimizer/` |
+| SpriteFrames bake (B) | `own-hands-assets/tools/spriteframes_bake/` |
 | Install sword_combat | `own-hands-assets/tools/pipelines/install_sword_combat_from_pixor.ps1` |
 | Merge families | `own-hands-assets/tools/pipelines/merge_pixor_family_exports_to_godot.ps1` |
+| Locomotion / combat B | `build_hero_locomotion.ps1`, `build_sword_combat_b.ps1` |
 | Mixamo prep/retexture | `own-hands-assets/tools/scripts/` |
 | Blender add-on | `own-hands-assets/tools/blender/own_hands_animation_tools/` |
 | Combat SoT scripts | `…/great_sword_combat_stances/scripts/` |
 | Pixor family scripts | `…/working/pixor/scripts/` |
 
 **Stubs в gd:** `assets/characters/hero/*.ps1` → pipelines.  
-**Junction в gd:** `tools/atlas_optimizer` → assets tool.
+**Junction в gd:** `tools/atlas_optimizer`, `tools/spriteframes_bake` → assets tools.
 
 **Правильно остаётся в own-hands-gd:** runtime сцены, prototype player, stress/feasibility runners (нужен game project).
 

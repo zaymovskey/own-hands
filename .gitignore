@@ -11,5 +11,7 @@
 # Lab / bake / stress outputs (reports mirrored under docs/ when worth keeping)
 /build/
 
-# Junction to own-hands-assets/tools/atlas_optimizer (created by run_atlas_optimizer.ps1)
+# Junctions into own-hands-assets/tools (SoT lives in assets repo / disk)
 /tools/atlas_optimizer/
+/tools/spriteframes_bake/
+

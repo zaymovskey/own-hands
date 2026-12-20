@@ -7,6 +7,22 @@ extends CharacterBody2D
 # @onready для получения ссылки на узел в коде
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
+
+enum Stance {
+	RIGHT,
+	LEFT,
+	TOP
+}
+
+const STANCE_NAMES = {
+	Stance.RIGHT: "Right",
+	Stance.LEFT: "Left",
+	Stance.TOP: "Top"
+}
+
+var current_stance: Stance = Stance.RIGHT
+var previous_stance: Stance = current_stance
+
 enum Direction {
 	EAST,
 	SOUTHEAST,
@@ -62,6 +78,23 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_focus"):
 		if is_combat_mode and is_instance_valid(target):
 			is_target_locked = not is_target_locked
+
+	if is_combat_mode:
+		if Input.is_action_just_pressed("stance_right"):
+			previous_stance = current_stance
+			current_stance = Stance.RIGHT
+			print("From ", STANCE_NAMES[previous_stance], " to ", STANCE_NAMES[current_stance])
+
+		elif Input.is_action_just_pressed("stance_left"):
+			previous_stance = current_stance
+			current_stance = Stance.LEFT
+			print("From ", STANCE_NAMES[previous_stance], " to ", STANCE_NAMES[current_stance])
+
+		elif Input.is_action_just_pressed("stance_top"):
+			previous_stance = current_stance
+			current_stance = Stance.TOP
+			print("From ", STANCE_NAMES[previous_stance], " to ", STANCE_NAMES[current_stance])
+	
 
 	# Сбрасываем фокус при выходе из боевого режима
 	if not is_combat_mode or not is_instance_valid(target):
