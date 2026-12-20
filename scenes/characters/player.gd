@@ -7,6 +7,15 @@ extends CharacterBody2D
 # @onready для получения ссылки на узел в коде
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
+# Набор спрайтов назначенный в Godot узлу $AnimatedSprite2D
+const NORMAL_FRAMES: SpriteFrames = preload(
+    "res://assets/characters/hero/locomotion/locomotion.tres"
+)
+
+const COMBAT_FRAMES: SpriteFrames = preload(
+    "res://assets/characters/hero/sword_combat/sword_combat.tres"
+)
+	
 
 enum Stance {
 	RIGHT,
@@ -58,11 +67,25 @@ var is_target_locked: bool = false
 
 var movement_direction: Direction = Direction.SOUTH
 
+var is_stance_transitioning: bool = false
+
+var default_stance: Stance = Stance.RIGHT
+var target_stance: Stance = default_stance
+
 
 # Когда вызывается: Когда узел готов после добавления в дерево сцены
 func _ready() -> void:
-	print(sprite.sprite_frames.resource_path)
-	print(sprite.sprite_frames.get_animation_names())
+	print(NORMAL_FRAMES.resource_path)
+	print(NORMAL_FRAMES.get_animation_names())
+	print(COMBAT_FRAMES.resource_path)
+	print(COMBAT_FRAMES.get_animation_names())
+
+	sprite.animation_finished.connect(_on_animation_finished)
+
+func _on_animation_finished() -> void:
+	if is_stance_transitioning:
+		current_stance = target_stance
+		is_stance_transitioning = false
 
 
 # Когда вызывается: Каждый кадр
@@ -74,6 +97,12 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_combat"):
 		is_combat_mode = not is_combat_mode
 
+		if is_combat_mode:
+			sprite.sprite_frames = COMBAT_FRAMES
+		else:
+			sprite.sprite_frames = NORMAL_FRAMES
+			is_stance_transitioning = false
+
 	# Переключаем фокус на противнике
 	if Input.is_action_just_pressed("toggle_focus"):
 		if is_combat_mode and is_instance_valid(target):
@@ -81,19 +110,11 @@ func _physics_process(_delta: float) -> void:
 
 	if is_combat_mode:
 		if Input.is_action_just_pressed("stance_right"):
-			previous_stance = current_stance
-			current_stance = Stance.RIGHT
-			print("From ", STANCE_NAMES[previous_stance], " to ", STANCE_NAMES[current_stance])
-
+			change_stance(Stance.RIGHT)
 		elif Input.is_action_just_pressed("stance_left"):
-			previous_stance = current_stance
-			current_stance = Stance.LEFT
-			print("From ", STANCE_NAMES[previous_stance], " to ", STANCE_NAMES[current_stance])
-
+			change_stance(Stance.LEFT)
 		elif Input.is_action_just_pressed("stance_top"):
-			previous_stance = current_stance
-			current_stance = Stance.TOP
-			print("From ", STANCE_NAMES[previous_stance], " to ", STANCE_NAMES[current_stance])
+			change_stance(Stance.TOP)
 	
 
 	# Сбрасываем фокус при выходе из боевого режима
@@ -134,15 +155,16 @@ func _physics_process(_delta: float) -> void:
 		facing = movement_direction
 
 	var animation_prefix: String = get_animation_prefix()
-	sprite.play(animation_prefix + DIRECTION_NAMES[facing])
+
+	if !is_stance_transitioning:
+		sprite.play(animation_prefix + DIRECTION_NAMES[facing])
 	
 
 func get_animation_prefix() -> String:
 	if is_combat_mode:
-		if is_walking or is_running:
-			return get_sword_movement_prefix()
-
-		return "sword_idle_"
+		# if is_walking or is_running:
+		# 	return get_sword_movement_prefix()
+		return "sword_idle_" + STANCE_NAMES[current_stance].to_lower() + "_"
 
 	if is_walking:
 		return "walk_"
@@ -206,3 +228,15 @@ func get_sword_movement_prefix() -> String:
 			return "sword_walk_forward_left_"
 
 	return "sword_walk_forward_"
+
+func change_stance(new_stance: Stance) -> void:
+	if is_stance_transitioning:
+		return
+	
+	if current_stance == new_stance:
+		return
+	
+	target_stance = new_stance
+	var transition_animation_name: String = "sword_" + STANCE_NAMES[current_stance].to_lower() + "_to_" + STANCE_NAMES[new_stance].to_lower()
+	is_stance_transitioning = true
+	sprite.play(transition_animation_name + "_" + DIRECTION_NAMES[facing])

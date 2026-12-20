@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ppnl13x0tpth"]
 
 [ext_resource type="Script" uid="uid://c4b62kpqa436l" path="res://scenes/characters/player.gd" id="1_yewv4"]
-[ext_resource type="SpriteFrames" path="res://assets/characters/hero/locomotion/locomotion.tres" id="2_yewv4"]
+[ext_resource type="SpriteFrames" uid="uid://c8ausanckybk2" path="res://assets/characters/hero/locomotion/locomotion.tres" id="2_yewv4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wocps"]
 radius = 9.0
