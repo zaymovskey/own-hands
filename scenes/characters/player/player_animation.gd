@@ -34,6 +34,39 @@ func sync_sprite_frames() -> void:
 	else:
 		sprite.sprite_frames = NORMAL_FRAMES
 
+var stance_transition_name: String:
+	get:
+		if state.walk_transition_start_phase != -1:
+			return get_walk_transition_name(
+				state.walk_transition_start_phase
+			)
+
+		return (
+			"sword_"
+			+ state.current_stance
+			+"_to_"
+			+ state.target_stance
+			+"_"
+			+ state.facing_name
+		)
+
+func update_transition_direction() -> void:
+	var new_animation_name: String = stance_transition_name
+
+	# Если анимация не изменилась, продолжаем её воспроизводить.
+	if sprite.animation == new_animation_name:
+		return
+
+	# Запоминаем прогресс текущего перехода.
+	var frame: int = sprite.frame
+	var progress: float = sprite.frame_progress
+
+	# Запускаем переход в новом направлении.
+	sprite.play(new_animation_name, PlayerState.STANCE_TRANSITION_SPEED)
+
+	# Продолжаем с того же кадра.
+	sprite.set_frame_and_progress(frame, progress)
+
 
 # Префикс боевой ходьбы зависит от относительного направления.
 var sword_movement_prefix: String:
@@ -146,7 +179,7 @@ func change_stance(new_stance: String) -> void:
 		)
 
 		state.is_stance_transitioning = true
-		sprite.play(walk_transition_name)
+		sprite.play(walk_transition_name, PlayerState.STANCE_TRANSITION_SPEED)
 		return
 
 	# Переход на месте: восстанавливать фазу ходьбы не нужно.
@@ -162,7 +195,7 @@ func change_stance(new_stance: String) -> void:
 	)
 
 	state.is_stance_transitioning = true
-	sprite.play(spot_transition_name)
+	sprite.play(spot_transition_name, PlayerState.STANCE_TRANSITION_SPEED)
 
 
 # Начали движение, пока проигрывается переход между стойками на месте.
@@ -178,5 +211,5 @@ func switch_idle_transition_to_walk() -> void:
 	var transition_name: String = get_walk_transition_name(state.walk_transition_start_phase)
 
 	# Меняем разновидность перехода, но не начинаем его с начала.
-	sprite.play(transition_name)
+	sprite.play(transition_name, PlayerState.STANCE_TRANSITION_SPEED)
 	sprite.set_frame_and_progress(transition_frame, transition_progress)

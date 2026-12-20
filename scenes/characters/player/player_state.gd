@@ -12,6 +12,9 @@ const DEFAULT_STANCE: String = "right"
 const WALK_FRAME_COUNT: int = 16
 const WALK_TRANSITION_PHASES: int = 4
 
+# Скорость смены стойки в фазах ходьбы.
+const STANCE_TRANSITION_SPEED: float = 0.25
+
 # Направления нумеруются по часовой стрелке.
 # Это позволяет вычислять относительное направление движения.
 enum Direction {

@@ -78,6 +78,8 @@ func _physics_process(_delta: float) -> void:
 		if state.is_walking and state.walk_transition_start_phase == -1:
 			animation.switch_idle_transition_to_walk()
 
+		# Обновляем направление анимации перехода с сохранением прогресса.
+		animation.update_transition_direction()
 		return
 
 	animation.play_current_and_resume_walk_frame()
