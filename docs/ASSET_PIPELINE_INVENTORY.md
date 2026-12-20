@@ -365,7 +365,7 @@ Optimized packs сегодня потребляют **test/feasibility** loaders
 
 | Потребитель | Ассет | Статус |
 |-------------|-------|--------|
-| `scenes/world/world.tscn` → `player.tscn` / `enemy.tscn` | `res://assets/characters/hero/hero.tres` | **WORKING (legacy locomotion)** |
+| `scenes/world/world.tscn` → `player/player.tscn` / `enemy.tscn` | `res://assets/characters/hero/hero.tres` | **WORKING (legacy locomotion)** |
 | `scenes/tests/sword_combat_prototype.tscn` | `sword_combat.tres` + `sword_combat_transitions_manifest.json` | **TEST / prototype WORKING** |
 | `scenes/tests/stress/*` | Mega `sword_combat.tres` (+ sheets); «optimized» = layer sync path, **не** Atlas Optimizer | **TEST-ONLY** |
 | `scenes/tests/feasibility/*` | Bake Atlas Optimizer → `build/feasibility_lab/`; runtime suite | **TEST-ONLY** |
