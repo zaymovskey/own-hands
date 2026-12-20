@@ -1,3 +1,9 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Large binary assets live on disk only (not in git)
+/assets/
+
+# Lab / bake / stress outputs (reports mirrored under docs/ when worth keeping)
+/build/
