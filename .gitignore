@@ -2,8 +2,14 @@
 .godot/
 /android/
 
-# Large binary assets live on disk only (not in git)
-/assets/
+# Large binary assets live on disk only (not in git).
+# Un-ignore directories + *.ps1 so install/pipeline scripts stay trackable.
+/assets/**
+!/assets/**/
+!/assets/**/*.ps1
 
 # Lab / bake / stress outputs (reports mirrored under docs/ when worth keeping)
 /build/
+
+# Junction to own-hands-assets/tools/atlas_optimizer (created by run_atlas_optimizer.ps1)
+/tools/atlas_optimizer/

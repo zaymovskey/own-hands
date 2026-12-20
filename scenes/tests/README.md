@@ -16,14 +16,17 @@ Player: `sword_combat_player.gd`
 SpriteFrames: `res://assets/characters/hero/sword_combat.tres`  
 Phase table: `res://assets/characters/hero/sword_combat_transitions_manifest.json`
 
-Install from Pixor export:
+Install from Pixor export (also runs Atlas Optimizer → `build/optimized/sword_combat`):
 
 ```powershell
 cd ..\..\assets\characters\hero
 .\install_sword_combat_from_pixor.ps1
+# .\install_sword_combat_from_pixor.ps1 -SkipAtlasOptimize
 ```
 
 Does **not** replace legacy `hero.tres` used by `world.tscn`.
+
+Atlas Optimizer (any SpriteFrames): `../own-hands-assets/tools/atlas_optimizer/README.md`.
 
 ## Prototype limits
 
