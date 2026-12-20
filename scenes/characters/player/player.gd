@@ -77,6 +77,9 @@ func _physics_process(_delta: float) -> void:
 		# на переход при ходьбе, сохраняя прогресс анимации.
 		if state.is_walking and state.walk_transition_start_phase == -1:
 			animation.switch_idle_transition_to_walk()
+		# Если остановились во время перехода продолжаем его в idle переходе.
+		elif not state.is_walking and state.walk_transition_start_phase != -1:
+			state.walk_transition_start_phase = -1
 
 		# Обновляем направление анимации перехода с сохранением прогресса.
 		animation.update_transition_direction()
